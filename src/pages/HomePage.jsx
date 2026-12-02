@@ -37,7 +37,6 @@ function HomePage() {
           <h2>Watch me have the time of my life!</h2>
           <div className="feature-divider" />
           <p className="feature-meta">Get ready... to get jealous!</p>
-          <span className="feature-number" aria-hidden="true">01</span>
         </aside>
       </section>
 

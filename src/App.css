@@ -667,15 +667,6 @@
   font-size: 11px;
 }
 
-.feature-number {
-  position: absolute;
-  right: 24px;
-  bottom: -31px;
-  color: rgb(28 18 10 / 10%);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 118px;
-}
-
 .home-bottom {
   display: flex;
   justify-content: space-between;

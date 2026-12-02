@@ -1,4 +1,6 @@
 import CommentForm from './CommentForm.jsx'
+import { Link } from 'react-router'
+import { useAuth } from '../context/useAuth.js'
 
 function CommentsSection({
   comments,
@@ -6,6 +8,8 @@ function CommentsSection({
   commentsError,
   onAddComment,
 }) {
+  const { user } = useAuth()
+
   return (
     <section className="comments-section" aria-labelledby="comments-title">
       <div className="section-heading">
@@ -14,7 +18,13 @@ function CommentsSection({
         </div>
       </div>
 
-      <CommentForm onAddComment={onAddComment} />
+      {user ? (
+        <CommentForm onAddComment={onAddComment} username={user.username} />
+      ) : (
+        <p className="comment-login-prompt">
+          <Link to="/login">Log in</Link> to leave a comment.
+        </p>
+      )}
 
       {commentsLoading && (
         <p className="status-message">Loading comments...</p>

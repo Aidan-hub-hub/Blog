@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { getRecentDisplayDate } from '../utils/date.js'
+import { authorOverrides } from '../data/authors.js'
 
 function BlogPostsPage() {
   const [posts, setPosts] = useState([])
@@ -28,7 +29,10 @@ function BlogPostsPage() {
         if (usersResult.status === 'fulfilled') {
           setAuthors(
             Object.fromEntries(
-              usersResult.value.map((user) => [user.id, user.name]),
+              usersResult.value.map((user) => [
+                user.id,
+                authorOverrides[user.id]?.name || user.name,
+              ]),
             ),
           )
         }
@@ -50,8 +54,9 @@ function BlogPostsPage() {
   return (
     <main className="main-content">
       <section className="page-intro">
-        <h1>My Blog Posts</h1>
-        <p>Notes on learning, everyday life, and the things worth sharing.</p>
+        <h1>Adventures with Aidan!</h1>
+        <p>A day in the life of the chillest guy ever.</p>
+        <p className="blog-home-link"><Link to="/">← Back to home</Link></p>
       </section>
 
       {loading && <p className="status-message">Loading posts...</p>}

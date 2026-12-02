@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import BlogPost from '../components/BlogPost.jsx'
 import CommentsSection from '../components/CommentsSection.jsx'
 import { getRecentDisplayDate } from '../utils/date.js'
+import { authorOverrides } from '../data/authors.js'
 
 async function fetchJson(url, signal) {
   const response = await fetch(url, { signal })
@@ -60,7 +61,10 @@ function IndividualPostPage() {
         if (controller.signal.aborted) return
 
         if (userResult.status === 'fulfilled') {
-          setUser(userResult.value)
+          setUser({
+            ...userResult.value,
+            ...(authorOverrides[postData.userId] || {}),
+          })
         } else {
           setAuthorError('Author details could not be loaded.')
         }
@@ -128,7 +132,7 @@ function IndividualPostPage() {
           <p className="error-message" role="alert">
             {error || 'That post could not be found.'}
           </p>
-          <Link className="read-link" to="/">
+          <Link className="read-link" to="/blog">
             Back to all posts
           </Link>
         </section>
@@ -138,7 +142,7 @@ function IndividualPostPage() {
 
   return (
     <main className="main-content">
-      <Link className="back-link" to="/">
+      <Link className="back-link" to="/blog">
         <span aria-hidden="true">←</span> All posts
       </Link>
       <article className="post-card">
